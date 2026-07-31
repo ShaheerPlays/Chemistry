@@ -1,0 +1,1123 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-900 text-slate-100">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Class 12 Organic Chemistry 3D - Chapter 19</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Three.js for 3D Molecular Graphics -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- OrbitControls for Three.js -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <!-- KaTeX for rendering equations -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            chemCyan: '#06b6d4',
+            chemBlue: '#3b82f6',
+            chemPurple: '#8b5cf6',
+            chemPink: '#ec4899',
+            chemDark: '#0f172a'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom scrollbar for visual panels */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1e293b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #475569;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+    .glass-panel {
+      background: rgba(30, 41, 59, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glow-cyan {
+      box-shadow: 0 0 15px rgba(6, 182, 212, 0.35);
+    }
+  </style>
+</head>
+<body class="h-full font-sans antialiased flex flex-col overflow-hidden bg-slate-950 text-slate-100">
+
+  <!-- Top Navigation Header -->
+  <header class="h-16 glass-panel border-b border-slate-800 px-4 flex items-center justify-between z-30 shrink-0">
+    <div class="flex items-center space-x-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-cyan-500/20">
+        <i class="fa-solid fa-atom"></i>
+      </div>
+      <div>
+        <h1 class="text-lg font-bold bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-400 bg-clip-text text-transparent">
+          Visual Organic Chemistry 3D
+        </h1>
+        <p class="text-xs text-slate-400">Class XII • Chapter 19: Basics of Organic Chemistry</p>
+      </div>
+    </div>
+
+    <!-- Quick Navigation Tabs -->
+    <nav class="hidden md:flex items-center space-x-1 bg-slate-900/80 p-1 rounded-xl border border-slate-800">
+      <button onclick="switchTab('catenation')" id="tab-catenation" class="nav-btn px-3 py-1.5 text-xs font-medium rounded-lg transition-all text-cyan-400 bg-slate-800 shadow-sm">
+        <i class="fa-solid fa-link mr-1.5"></i>19.1 Catenation
+      </button>
+      <button onclick="switchTab('iupac')" id="tab-iupac" class="nav-btn px-3 py-1.5 text-xs font-medium rounded-lg transition-all text-slate-400 hover:text-slate-200">
+        <i class="fa-solid fa-tags mr-1.5"></i>19.3-4 IUPAC
+      </button>
+      <button onclick="switchTab('representations')" id="tab-representations" class="nav-btn px-3 py-1.5 text-xs font-medium rounded-lg transition-all text-slate-400 hover:text-slate-200">
+        <i class="fa-solid fa-draw-polygon mr-1.5"></i>19.5 Formulae
+      </button>
+      <button onclick="switchTab('mechanisms')" id="tab-mechanisms" class="nav-btn px-3 py-1.5 text-xs font-medium rounded-lg transition-all text-slate-400 hover:text-slate-200">
+        <i class="fa-solid fa-bolt mr-1.5"></i>19.7-8 Mechanisms
+      </button>
+      <button onclick="switchTab('isomerism')" id="tab-isomerism" class="nav-btn px-3 py-1.5 text-xs font-medium rounded-lg transition-all text-slate-400 hover:text-slate-200">
+        <i class="fa-solid fa-cubes mr-1.5"></i>19.9 Stereochemistry
+      </button>
+      <button onclick="switchTab('thalidomide')" id="tab-thalidomide" class="nav-btn px-3 py-1.5 text-xs font-medium rounded-lg transition-all text-slate-400 hover:text-slate-200">
+        <i class="fa-solid fa-pills mr-1.5"></i>19.10 Drug Case
+      </button>
+    </nav>
+
+    <!-- AI Tutor & Quiz Buttons -->
+    <div class="flex items-center space-x-2">
+      <button onclick="toggleQuizModal()" class="px-3 py-1.5 text-xs font-medium bg-purple-600/30 border border-purple-500/50 hover:bg-purple-600/50 text-purple-300 rounded-lg transition">
+        <i class="fa-solid fa-graduation-cap mr-1.5"></i>Quiz & MCQs
+      </button>
+      <button onclick="toggleAiDrawer()" class="px-3 py-1.5 text-xs font-medium bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white rounded-lg transition shadow-md shadow-cyan-500/20 flex items-center">
+        <i class="fa-solid fa-robot mr-1.5"></i>AI Tutor
+      </button>
+    </div>
+  </header>
+
+  <!-- Main View Workspace -->
+  <main class="flex-1 flex flex-col md:flex-row overflow-hidden relative">
+    
+    <!-- Left Visual Controls & Interactive Canvas Container (60% width) -->
+    <section class="w-full md:w-3/5 h-1/2 md:h-full relative flex flex-col bg-slate-950 border-r border-slate-800">
+      
+      <!-- 3D Canvas Header Controls -->
+      <div class="absolute top-3 left-3 right-3 z-10 flex items-center justify-between pointer-events-none">
+        <div class="bg-slate-900/90 border border-slate-700/80 rounded-lg px-3 py-1.5 text-xs font-medium text-slate-300 pointer-events-auto flex items-center space-x-2 shadow-lg">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="canvas-active-title">Interactive 3D Viewer: Methane & Alkanes</span>
+        </div>
+
+        <div class="flex items-center space-x-1.5 pointer-events-auto">
+          <button onclick="resetCamera()" class="p-2 bg-slate-900/90 border border-slate-700 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition text-xs shadow-lg" title="Reset View">
+            <i class="fa-solid fa-arrows-to-dot"></i>
+          </button>
+          <button onclick="toggleRotation()" id="btn-toggle-rotate" class="p-2 bg-slate-900/90 border border-slate-700 rounded-lg text-cyan-400 hover:bg-slate-800 transition text-xs shadow-lg" title="Toggle Auto-Rotate">
+            <i class="fa-solid fa-rotate"></i>
+          </button>
+          <button onclick="toggleWireframe()" class="p-2 bg-slate-900/90 border border-slate-700 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition text-xs shadow-lg" title="Toggle Orbital Cloud / Bonds">
+            <i class="fa-solid fa-circle-nodes"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- THREE.JS CANVAS CONTAINER -->
+      <div id="three-container" class="w-full h-full cursor-grab active:cursor-grabbing"></div>
+
+      <!-- Atom Legend Overlay -->
+      <div class="absolute bottom-3 left-3 z-10 bg-slate-900/80 backdrop-blur-md border border-slate-800 rounded-lg p-2.5 text-xs flex items-center space-x-3 shadow-xl">
+        <div class="flex items-center space-x-1"><span class="w-3 h-3 rounded-full bg-gray-600 inline-block"></span> <span class="text-slate-300">Carbon (C)</span></div>
+        <div class="flex items-center space-x-1"><span class="w-3 h-3 rounded-full bg-slate-200 inline-block"></span> <span class="text-slate-300">Hydrogen (H)</span></div>
+        <div class="flex items-center space-x-1"><span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span> <span class="text-slate-300">Oxygen (O)</span></div>
+        <div class="flex items-center space-x-1"><span class="w-3 h-3 rounded-full bg-blue-500 inline-block"></span> <span class="text-slate-300">Nitrogen (N)</span></div>
+        <div class="flex items-center space-x-1"><span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span> <span class="text-slate-300">Halogen (X)</span></div>
+      </div>
+
+      <!-- Interactive 3D Controls hint -->
+      <div class="absolute bottom-3 right-3 z-10 text-[11px] text-slate-400 bg-slate-900/60 px-2.5 py-1 rounded border border-slate-800/80">
+        <i class="fa-solid fa-hand-pointer mr-1 text-cyan-400"></i> Drag to rotate • Scroll to zoom
+      </div>
+    </section>
+
+    <!-- Right Concept Explanation & Interactive Controller Panel (40% width) -->
+    <section class="w-full md:w-2/5 h-1/2 md:h-full flex flex-col bg-slate-900/90 overflow-hidden border-t md:border-t-0 border-slate-800">
+      
+      <!-- Dynamic Content Container -->
+      <div id="concept-content-container" class="flex-1 overflow-y-auto p-5 space-y-6">
+        <!-- Javascript dynamically injects module visual controls here -->
+      </div>
+
+      <!-- Bottom Interactive Action Bar -->
+      <div class="p-3 bg-slate-950 border-t border-slate-800 flex items-center justify-between text-xs shrink-0">
+        <span class="text-slate-400" id="topic-learning-outcome">SLO: Define catenation & explain importance in organic chemistry</span>
+        <button onclick="askAiAboutCurrentTopic()" class="text-cyan-400 hover:text-cyan-300 font-medium flex items-center space-x-1">
+          <span>Ask AI Tutor</span>
+          <i class="fa-solid fa-arrow-right text-[10px]"></i>
+        </button>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- AI TUTOR SIDE DRAWER -->
+  <aside id="ai-drawer" class="fixed inset-y-0 right-0 w-full sm:w-96 glass-panel border-l border-slate-800 z-50 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col shadow-2xl">
+    <!-- Header -->
+    <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-900">
+      <div class="flex items-center space-x-2">
+        <div class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center border border-cyan-500/30">
+          <i class="fa-solid fa-robot"></i>
+        </div>
+        <div>
+          <h3 class="font-bold text-sm text-slate-100">AI Organic Chem Tutor</h3>
+          <p class="text-[10px] text-slate-400">Grounded on XII Chapter 19 Textbook</p>
+        </div>
+      </div>
+      <button onclick="toggleAiDrawer()" class="text-slate-400 hover:text-white p-1">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+    </div>
+
+    <!-- Chat Messages Scroll Container -->
+    <div id="ai-chat-messages" class="flex-1 overflow-y-auto p-4 space-y-4 text-xs">
+      <div class="bg-slate-800/80 border border-slate-700/60 rounded-xl p-3 text-slate-200">
+        <div class="font-semibold text-cyan-400 mb-1 flex items-center">
+          <i class="fa-solid fa-sparkles mr-1.5"></i> Welcome Student!
+        </div>
+        I am your AI Organic Chemistry Assistant. I specialize in Chapter 19: Basics of Organic Chemistry. Ask me about catenation, IUPAC rules, enantiomers, thalidomide, reaction mechanisms, or isomerism!
+      </div>
+    </div>
+
+    <!-- Input Form -->
+    <div class="p-3 border-t border-slate-800 bg-slate-950">
+      <form onsubmit="handleAiSubmit(event)" class="flex space-x-2">
+        <input type="text" id="ai-input" placeholder="Ask a chemistry question..." class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition">
+        <button type="submit" id="ai-send-btn" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold px-3 py-2 rounded-lg transition flex items-center justify-center">
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- QUIZ / PRACTICE MODAL -->
+  <div id="quiz-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center hidden p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-950">
+        <div class="flex items-center space-x-2">
+          <i class="fa-solid fa-square-poll-vertical text-purple-400 text-lg"></i>
+          <h3 class="font-bold text-base text-slate-100">Chapter 19 Interactive Quiz & Exercises</h3>
+        </div>
+        <button onclick="toggleQuizModal()" class="text-slate-400 hover:text-white">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div id="quiz-body" class="p-6 overflow-y-auto space-y-6 flex-1 text-xs">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN SCRIPT LOGIC -->
+  <script>
+    // --- GEMINI API CONFIGURATION ---
+    const apiKey = ""; // Runtime provided key
+    
+    // --- THREE.JS GLOBAL STATE ---
+    let scene, camera, renderer, controls;
+    let currentMoleculeGroup = null;
+    let isRotating = true;
+    let isWireframe = false;
+    let activeTab = 'catenation';
+
+    // --- APPLICATION DATA & STRUCTURES ---
+    const CHAPTER_DATA = {
+      catenation: {
+        title: "19.1 Catenation & Hydrocarbons",
+        slo: "Define catenation and recognize hydrocarbons as C and H containing molecules.",
+        models: [
+          { id: 'methane', name: 'Methane (CH₄)', description: 'Simplest alkane with tetrahedral geometry (109.5°).' },
+          { id: 'straight_c4', name: 'Butane (C₄H₁₀) - Straight Chain', description: 'Continuous carbon chain demonstration of self-linking catenation.' },
+          { id: 'branched_c4', name: '2-Methylpropane - Branched', description: 'Isobutane showing structural branching capability of Carbon.' },
+          { id: 'benzene', name: 'Benzene (C₆H₆) - Aromatic Ring', description: 'Aromatic hexagonal planar ring with delocalized pi cloud electron system.' }
+        ]
+      },
+      iupac: {
+        title: "19.3 & 19.4 Functional Groups & IUPAC Nomenclature",
+        slo: "Systematic naming of aliphatic molecules: Prefix + Root + Primary Suffix + Secondary Suffix.",
+        examples: [
+          {
+            name: "4-chloropropanal",
+            formula: "Cl-CH₂-CH₂-CH₂-CHO",
+            parts: [
+              { label: "Prefix", val: "4-chloro", desc: "Substituent halogen at Carbon 4", color: "bg-amber-500/20 text-amber-300 border-amber-500/40" },
+              { label: "Stem / Root", val: "prop", desc: "3 Carbon parent chain", color: "bg-blue-500/20 text-blue-300 border-blue-500/40" },
+              { label: "Primary Suffix", val: "an", desc: "Saturated carbon-carbon single bonds", color: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40" },
+              { label: "Secondary Suffix", val: "al", desc: "Aldehyde functional group (-CHO)", color: "bg-purple-500/20 text-purple-300 border-purple-500/40" }
+            ]
+          },
+          {
+            name: "3-methylbut-2-en-1-ol",
+            formula: "CH₃-C(CH₃)=CH-CH₂-OH",
+            parts: [
+              { label: "Prefix", val: "3-methyl", desc: "Methyl branch at C-3", color: "bg-amber-500/20 text-amber-300 border-amber-500/40" },
+              { label: "Stem / Root", val: "but", desc: "4 Carbon parent chain", color: "bg-blue-500/20 text-blue-300 border-blue-500/40" },
+              { label: "Primary Suffix", val: "2-en", desc: "Double bond at Carbon 2", color: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40" },
+              { label: "Secondary Suffix", val: "1-ol", desc: "Alcohol group (-OH) at C-1", color: "bg-purple-500/20 text-purple-300 border-purple-500/40" }
+            ]
+          }
+        ]
+      },
+      representations: {
+        title: "19.5 & 19.6 Formulae & Structure Determination",
+        slo: "Interpret molecular, empirical, displayed, condensed, and skeletal representations.",
+        molecules: [
+          {
+            name: "Ethanol",
+            molecular: "C₂H₆O",
+            empirical: "C₂H₆O",
+            condensed: "CH₃CH₂OH",
+            skeletal: "/\/\OH",
+            displayedSvg: `<svg class="w-full h-24 stroke-cyan-400 fill-none" viewBox="0 0 200 80"><path d="M 30,40 H 90 H 150 M 30,40 V 10 M 30,40 V 70 M 90,40 V 10 M 90,40 V 70 M 150,40 V 10" stroke-width="2"/><text x="10" y="44" fill="#cbd5e1" class="text-xs">H</text><text x="26" y="8" fill="#cbd5e1" class="text-xs">H</text><text x="26" y="80" fill="#cbd5e1" class="text-xs">H</text><text x="86" y="8" fill="#cbd5e1" class="text-xs">H</text><text x="86" y="80" fill="#cbd5e1" class="text-xs">H</text><text x="146" y="8" fill="#cbd5e1" class="text-xs">O-H</text></svg>`
+          },
+          {
+            name: "Ethanoic Acid",
+            molecular: "C₂H₄O₂",
+            empirical: "CH₂O",
+            condensed: "CH₃COOH",
+            skeletal: "/\(=O)-OH",
+            displayedSvg: `<svg class="w-full h-24 stroke-cyan-400 fill-none" viewBox="0 0 200 80"><path d="M 30,40 H 90 H 140 M 30,40 V 10 M 30,40 V 70 M 90,36 H 120 M 90,44 H 120" stroke-width="2"/><text x="26" y="8" fill="#cbd5e1" class="text-xs">H</text><text x="26" y="80" fill="#cbd5e1" class="text-xs">H</text><text x="10" y="44" fill="#cbd5e1" class="text-xs">H</text><text x="125" y="44" fill="#ef4444" class="text-xs">O</text><text x="142" y="44" fill="#cbd5e1" class="text-xs">OH</text></svg>`
+          }
+        ]
+      },
+      mechanisms: {
+        title: "19.7 & 19.8 Bond Fission & Reaction Mechanisms",
+        slo: "Understand homolytic vs heterolytic fission, electrophiles, nucleophiles & curly arrow mechanisms.",
+        fissionTypes: [
+          {
+            type: "Homolytic Fission (Homolysis)",
+            desc: "Non-polar covalent bond breaks symmetrically. Each atom retains one electron forming Free Radicals.",
+            eq: "Cl-Cl \\xrightarrow{UV} Cl^{\\bullet} + Cl^{\\bullet}",
+            badge: "Free Radical Formation"
+          },
+          {
+            type: "Heterolytic Fission (Heterolysis)",
+            desc: "Polar bond breaks unsymmetrically. Electronegative atom takes both bonding electrons forming ions.",
+            eq: "(CH_3)_3C-Cl \\rightarrow (CH_3)_3C^+ + Cl^-",
+            badge: "Carbocation & Anion"
+          }
+        ]
+      },
+      isomerism: {
+        title: "19.9 Isomerism & Stereochemistry",
+        slo: "Classify structural isomers and stereoisomers (Optical & Cis-Trans).",
+        type: "stereoisomerism"
+      },
+      thalidomide: {
+        title: "19.10 Stereochemistry in Drug Development",
+        slo: "Explain chirality significance in pharmaceuticals using Thalidomide as a classic example.",
+        body: "Biological receptors act as 'chiral locks'. Enantiomers of drugs interact differently:"
+      }
+    };
+
+    // --- THREE.JS INITIALIZATION ---
+    function initThreeJS() {
+      const container = document.getElementById('three-container');
+      const width = container.clientWidth;
+      const height = container.clientHeight;
+
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x0a0f1d);
+
+      // Grid helper for depth perception
+      const gridHelper = new THREE.GridHelper(20, 20, 0x1e293b, 0x0f172a);
+      gridHelper.position.y = -3;
+      scene.add(gridHelper);
+
+      camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+      camera.position.set(0, 2, 10);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(width, height);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      container.appendChild(renderer.domElement);
+
+      // Orbit controls
+      controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.05;
+
+      // Lights
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+      scene.add(ambientLight);
+
+      const dirLight1 = new THREE.DirectionalLight(0xffffff, 0.8);
+      dirLight1.position.set(5, 10, 7);
+      scene.add(dirLight1);
+
+      const dirLight2 = new THREE.DirectionalLight(0x06b6d4, 0.5);
+      dirLight2.position.set(-5, -5, -5);
+      scene.add(dirLight2);
+
+      // Window resize handler
+      window.addEventListener('resize', onWindowResize);
+
+      // Start render loop
+      animate();
+
+      // Initial Molecule render
+      loadMolecule('methane');
+    }
+
+    function onWindowResize() {
+      const container = document.getElementById('three-container');
+      if (!container) return;
+      const width = container.clientWidth;
+      const height = container.clientHeight;
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+      renderer.setSize(width, height);
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+
+      if (isRotating && currentMoleculeGroup) {
+        currentMoleculeGroup.rotation.y += 0.006;
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    function resetCamera() {
+      camera.position.set(0, 2, 10);
+      controls.target.set(0, 0, 0);
+    }
+
+    function toggleRotation() {
+      isRotating = !isRotating;
+      const btn = document.getElementById('btn-toggle-rotate');
+      btn.classList.toggle('text-cyan-400', isRotating);
+      btn.classList.toggle('text-slate-400', !isRotating);
+    }
+
+    function toggleWireframe() {
+      isWireframe = !isWireframe;
+      if (!currentMoleculeGroup) return;
+      currentMoleculeGroup.traverse((child) => {
+        if (child.isMesh && child.material) {
+          child.material.wireframe = isWireframe;
+        }
+      });
+    }
+
+    // --- 3D MOLECULAR BUILDER HELPER FUNCTIONS ---
+    function createAtomSphere(colorHex, radius = 0.45) {
+      const geometry = new THREE.SphereGeometry(radius, 32, 32);
+      const material = new THREE.MeshStandardMaterial({
+        color: colorHex,
+        roughness: 0.2,
+        metalness: 0.1,
+        wireframe: isWireframe
+      });
+      return new THREE.Mesh(geometry, material);
+    }
+
+    function createBondCylinder(startVec, endVec, radius = 0.12, colorHex = 0x94a3b8) {
+      const distance = startVec.distanceTo(endVec);
+      const geometry = new THREE.CylinderGeometry(radius, radius, distance, 16);
+      const material = new THREE.MeshStandardMaterial({
+        color: colorHex,
+        roughness: 0.3,
+        wireframe: isWireframe
+      });
+      const bond = new THREE.Mesh(geometry, material);
+
+      // Position bond halfway between start and end
+      const midPoint = new THREE.Vector3().addVectors(startVec, endVec).multiplyScalar(0.5);
+      bond.position.copy(midPoint);
+
+      // Orient bond along direction
+      const direction = new THREE.Vector3().subVectors(endVec, startVec).normalize();
+      const orientation = new THREE.Matrix4();
+      orientation.lookAt(startVec, endVec, new THREE.Object3D().up);
+      bond.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), direction);
+
+      return bond;
+    }
+
+    // Builder for specific 3D molecular structures
+    function loadMolecule(moleculeType) {
+      if (currentMoleculeGroup) {
+        scene.remove(currentMoleculeGroup);
+      }
+
+      currentMoleculeGroup = new THREE.Group();
+      const C_COLOR = 0x475569; // Carbon
+      const H_COLOR = 0xf8fafc; // Hydrogen
+      const O_COLOR = 0xef4444; // Oxygen
+      const N_COLOR = 0x3b82f6; // Nitrogen
+      const CL_COLOR = 0x10b981; // Chlorine / Halogen
+
+      if (moleculeType === 'methane') {
+        // Central Carbon
+        const c = createAtomSphere(C_COLOR, 0.55);
+        currentMoleculeGroup.add(c);
+
+        // 4 Hydrogens in Tetrahedral coordination
+        const hCoords = [
+          new THREE.Vector3(1, 1, 1).normalize().multiplyScalar(1.4),
+          new THREE.Vector3(-1, -1, 1).normalize().multiplyScalar(1.4),
+          new THREE.Vector3(-1, 1, -1).normalize().multiplyScalar(1.4),
+          new THREE.Vector3(1, -1, -1).normalize().multiplyScalar(1.4)
+        ];
+
+        hCoords.forEach(pos => {
+          const h = createAtomSphere(H_COLOR, 0.35);
+          h.position.copy(pos);
+          currentMoleculeGroup.add(h);
+          currentMoleculeGroup.add(createBondCylinder(new THREE.Vector3(0,0,0), pos));
+        });
+        document.getElementById('canvas-active-title').innerText = "3D Molecule: Methane (CH₄) - Tetrahedral";
+      }
+      else if (moleculeType === 'straight_c4') {
+        // Butane straight chain
+        const carbons = [
+          new THREE.Vector3(-2.2, 0.4, 0),
+          new THREE.Vector3(-0.7, -0.4, 0),
+          new THREE.Vector3(0.7, 0.4, 0),
+          new THREE.Vector3(2.2, -0.4, 0)
+        ];
+
+        carbons.forEach((cPos, idx) => {
+          const cMesh = createAtomSphere(C_COLOR, 0.5);
+          cMesh.position.copy(cPos);
+          currentMoleculeGroup.add(cMesh);
+
+          if (idx > 0) {
+            currentMoleculeGroup.add(createBondCylinder(carbons[idx-1], cPos));
+          }
+
+          // Add simple representative H atoms
+          const h1 = createAtomSphere(H_COLOR, 0.3);
+          h1.position.set(cPos.x, cPos.y + (idx%2===0 ? 0.9 : -0.9), cPos.z + 0.6);
+          currentMoleculeGroup.add(h1);
+          currentMoleculeGroup.add(createBondCylinder(cPos, h1.position));
+
+          const h2 = createAtomSphere(H_COLOR, 0.3);
+          h2.position.set(cPos.x, cPos.y + (idx%2===0 ? 0.9 : -0.9), cPos.z - 0.6);
+          currentMoleculeGroup.add(h2);
+          currentMoleculeGroup.add(createBondCylinder(cPos, h2.position));
+        });
+        document.getElementById('canvas-active-title').innerText = "3D Molecule: n-Butane (C₄H₁₀) Straight Chain";
+      }
+      else if (moleculeType === 'benzene') {
+        // Benzene aromatic ring
+        const radius = 1.8;
+        const ringCarbons = [];
+
+        for (let i = 0; i < 6; i++) {
+          const angle = (i * Math.PI) / 3;
+          const pos = new THREE.Vector3(radius * Math.cos(angle), radius * Math.sin(angle), 0);
+          ringCarbons.push(pos);
+
+          const cMesh = createAtomSphere(C_COLOR, 0.45);
+          cMesh.position.copy(pos);
+          currentMoleculeGroup.add(cMesh);
+
+          // Hydrogen attached to ring
+          const hPos = new THREE.Vector3((radius + 1.1) * Math.cos(angle), (radius + 1.1) * Math.sin(angle), 0);
+          const hMesh = createAtomSphere(H_COLOR, 0.3);
+          hMesh.position.copy(hPos);
+          currentMoleculeGroup.add(hMesh);
+          currentMoleculeGroup.add(createBondCylinder(pos, hPos));
+        }
+
+        // Connect ring carbons with bonds
+        for (let i = 0; i < 6; i++) {
+          const nextIdx = (i + 1) % 6;
+          currentMoleculeGroup.add(createBondCylinder(ringCarbons[i], ringCarbons[nextIdx]));
+        }
+
+        // Delocalized Pi Electron Cloud Visualization (Two translucent rings above and below)
+        const piCloudGeo = new THREE.TorusGeometry(1.7, 0.25, 16, 50);
+        const piCloudMat = new THREE.MeshStandardMaterial({
+          color: 0x06b6d4,
+          transparent: true,
+          opacity: 0.35,
+          roughness: 0.1
+        });
+        const topCloud = new THREE.Mesh(piCloudGeo, piCloudMat);
+        topCloud.position.z = 0.5;
+        const bottomCloud = new THREE.Mesh(piCloudGeo, piCloudMat);
+        bottomCloud.position.z = -0.5;
+        currentMoleculeGroup.add(topCloud);
+        currentMoleculeGroup.add(bottomCloud);
+
+        document.getElementById('canvas-active-title').innerText = "3D Molecule: Benzene (C₆H₆) with Delocalized π Cloud";
+      }
+      else if (moleculeType === 'lactic_plus' || moleculeType === 'lactic_minus') {
+        // Lactic Acid (+) or (-) Enantiomer
+        const isPlus = moleculeType === 'lactic_plus';
+        const chiralC = createAtomSphere(0xec4899, 0.6); // Highlight chiral carbon
+        currentMoleculeGroup.add(chiralC);
+
+        const groups = [
+          { name: 'COOH', color: O_COLOR, pos: new THREE.Vector3(0, 1.5, 0) },
+          { name: 'OH', color: O_COLOR, pos: new THREE.Vector3(1.4 * (isPlus ? 1 : -1), -0.5, 0.8) },
+          { name: 'CH3', color: C_COLOR, pos: new THREE.Vector3(-1.4 * (isPlus ? 1 : -1), -0.5, 0.8) },
+          { name: 'H', color: H_COLOR, pos: new THREE.Vector3(0, -0.5, -1.5) }
+        ];
+
+        groups.forEach(g => {
+          const m = createAtomSphere(g.color, 0.45);
+          m.position.copy(g.pos);
+          currentMoleculeGroup.add(m);
+          currentMoleculeGroup.add(createBondCylinder(new THREE.Vector3(0,0,0), g.pos));
+        });
+
+        document.getElementById('canvas-active-title').innerText = `3D Stereocenter: ${isPlus ? '(+) Dextrorotatory' : '(-) Levorotatory'} Lactic Acid`;
+      }
+      else if (moleculeType === 'cis_but2ene' || moleculeType === 'trans_but2ene') {
+        const isCis = moleculeType === 'cis_but2ene';
+        const c1 = createAtomSphere(C_COLOR, 0.5);
+        c1.position.set(-0.8, 0, 0);
+        const c2 = createAtomSphere(C_COLOR, 0.5);
+        c2.position.set(0.8, 0, 0);
+
+        currentMoleculeGroup.add(c1);
+        currentMoleculeGroup.add(c2);
+        // Double bond representation
+        currentMoleculeGroup.add(createBondCylinder(c1.position, c2.position, 0.08));
+
+        // Substituents
+        const methyl1 = createAtomSphere(C_COLOR, 0.45);
+        methyl1.position.set(-1.6, 1.2, 0);
+        const h1 = createAtomSphere(H_COLOR, 0.3);
+        h1.position.set(-1.6, -1.2, 0);
+
+        const methyl2 = createAtomSphere(C_COLOR, 0.45);
+        methyl2.position.set(1.6, isCis ? 1.2 : -1.2, 0);
+        const h2 = createAtomSphere(H_COLOR, 0.3);
+        h2.position.set(1.6, isCis ? -1.2 : 1.2, 0);
+
+        currentMoleculeGroup.add(methyl1); currentMoleculeGroup.add(createBondCylinder(c1.position, methyl1.position));
+        currentMoleculeGroup.add(h1); currentMoleculeGroup.add(createBondCylinder(c1.position, h1.position));
+        currentMoleculeGroup.add(methyl2); currentMoleculeGroup.add(createBondCylinder(c2.position, methyl2.position));
+        currentMoleculeGroup.add(h2); currentMoleculeGroup.add(createBondCylinder(c2.position, h2.position));
+
+        document.getElementById('canvas-active-title').innerText = `Geometrical Isomer: ${isCis ? 'Cis-But-2-ene (Same Side)' : 'Trans-But-2-ene (Opposite Side)'}`;
+      }
+      else {
+        // Default methane fallback
+        loadMolecule('methane');
+        return;
+      }
+
+      scene.add(currentMoleculeGroup);
+    }
+
+    // --- NAVIGATION TAB SWITCHING & DYNAMIC CONTENT GENERATION ---
+    function switchTab(tabKey) {
+      activeTab = tabKey;
+      
+      // Update UI Header Buttons
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('text-cyan-400', 'bg-slate-800', 'shadow-sm');
+        btn.classList.add('text-slate-400');
+      });
+      const activeBtn = document.getElementById(`tab-${tabKey}`);
+      if (activeBtn) {
+        activeBtn.classList.add('text-cyan-400', 'bg-slate-800', 'shadow-sm');
+        activeBtn.classList.remove('text-slate-400');
+      }
+
+      const contentPanel = document.getElementById('concept-content-container');
+      const sloLabel = document.getElementById('topic-learning-outcome');
+      const data = CHAPTER_DATA[tabKey];
+
+      if (sloLabel && data) sloLabel.innerText = `SLO: ${data.slo}`;
+
+      // Render module specific control panels
+      if (tabKey === 'catenation') {
+        loadMolecule('methane');
+        contentPanel.innerHTML = `
+          <div class="space-y-4">
+            <div class="border-l-4 border-cyan-500 pl-3 py-1">
+              <h2 class="text-base font-bold text-white">${data.title}</h2>
+              <p class="text-xs text-slate-400 mt-0.5">Explore the self-linking capacity of Carbon and Hydrocarbon classifications.</p>
+            </div>
+
+            <div class="glass-panel p-4 rounded-xl border border-slate-800 space-y-3">
+              <h3 class="font-semibold text-xs text-cyan-300 uppercase tracking-wider">Key Concept: Catenation</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                <strong class="text-white">Catenation</strong> is the unique ability of carbon atoms to form stable covalent bonds with each other, producing long chains, branched frameworks, and closed rings.
+              </p>
+            </div>
+
+            <!-- Interactive Structure Selector -->
+            <div class="space-y-2">
+              <label class="text-xs font-medium text-slate-300">Select 3D Hydrocarbon Structure to Inspect:</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="loadMolecule('methane')" class="p-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700/80 rounded-xl text-left transition group">
+                  <div class="text-xs font-bold text-slate-200 group-hover:text-cyan-400">Methane</div>
+                  <div class="text-[10px] text-slate-400">Tetrahedral CH₄</div>
+                </button>
+                <button onclick="loadMolecule('straight_c4')" class="p-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700/80 rounded-xl text-left transition group">
+                  <div class="text-xs font-bold text-slate-200 group-hover:text-cyan-400">n-Butane Chain</div>
+                  <div class="text-[10px] text-slate-400">Straight C₄ Catenation</div>
+                </button>
+                <button onclick="loadMolecule('benzene')" class="p-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700/80 rounded-xl text-left transition group col-span-2">
+                  <div class="text-xs font-bold text-slate-200 group-hover:text-cyan-400">Benzene Ring (Aromatic)</div>
+                  <div class="text-[10px] text-slate-400">sp² Hybridized planar ring with delocalized π-electrons</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Hydrocarbon Classification Tree -->
+            <div class="glass-panel p-4 rounded-xl space-y-2">
+              <h4 class="text-xs font-bold text-slate-200">Hydrocarbon Classification Summary</h4>
+              <ul class="text-xs text-slate-300 space-y-1.5 pl-2">
+                <li class="flex items-center"><i class="fa-solid fa-angle-right text-cyan-400 mr-2 text-[10px]"></i> <strong>Aliphatic:</strong> Open chain (Saturated alkanes / Unsaturated alkenes & alkynes).</li>
+                <li class="flex items-center"><i class="fa-solid fa-angle-right text-cyan-400 mr-2 text-[10px]"></i> <strong>Alicyclic:</strong> Non-aromatic rings like cyclohexane.</li>
+                <li class="flex items-center"><i class="fa-solid fa-angle-right text-cyan-400 mr-2 text-[10px]"></i> <strong>Aromatic:</strong> Conjugated ring systems (Benzene series).</li>
+              </ul>
+            </div>
+          </div>
+        `;
+      } 
+      else if (tabKey === 'iupac') {
+        contentPanel.innerHTML = `
+          <div class="space-y-4">
+            <div class="border-l-4 border-blue-500 pl-3 py-1">
+              <h2 class="text-base font-bold text-white">${data.title}</h2>
+              <p class="text-xs text-slate-400 mt-0.5">IUPAC Nomenclature Formula: Prefix + Stem + Primary Suffix + Secondary Suffix.</p>
+            </div>
+
+            <!-- Nomenclature Deconstruction Interactive Card -->
+            <div class="space-y-3">
+              <h3 class="text-xs font-semibold text-slate-300">Click examples to inspect IUPAC Name Anatomy:</h3>
+              ${data.examples.map((ex, idx) => `
+                <div class="glass-panel p-4 rounded-xl space-y-3 border border-slate-800">
+                  <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                    <span class="text-xs font-bold text-cyan-400">${ex.name}</span>
+                    <code class="text-[11px] bg-slate-950 px-2 py-0.5 rounded text-slate-300 font-mono">${ex.formula}</code>
+                  </div>
+                  
+                  <div class="grid grid-cols-2 gap-2">
+                    ${ex.parts.map(p => `
+                      <div class="${p.color} border p-2 rounded-lg">
+                        <div class="text-[10px] font-semibold uppercase tracking-wider opacity-80">${p.label}</div>
+                        <div class="text-xs font-bold mt-0.5">${p.val}</div>
+                        <div class="text-[10px] opacity-75 mt-0.5">${p.desc}</div>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Functional Group Priority Table Overview -->
+            <div class="glass-panel p-3.5 rounded-xl space-y-2">
+              <h4 class="text-xs font-bold text-slate-200">Key Functional Groups Overview</h4>
+              <div class="text-[11px] space-y-1 text-slate-300">
+                <div class="flex justify-between py-1 border-b border-slate-800/60"><span>Carboxylic Acid (-COOH)</span><span class="text-cyan-400 font-mono">-oic acid</span></div>
+                <div class="flex justify-between py-1 border-b border-slate-800/60"><span>Aldehyde (-CHO)</span><span class="text-cyan-400 font-mono">-al</span></div>
+                <div class="flex justify-between py-1 border-b border-slate-800/60"><span>Ketone (&gt;C=O)</span><span class="text-cyan-400 font-mono">-one</span></div>
+                <div class="flex justify-between py-1"><span>Alcohol (-OH)</span><span class="text-cyan-400 font-mono">-ol</span></div>
+              </div>
+            </div>
+          </div>
+        `;
+      } 
+      else if (tabKey === 'representations') {
+        contentPanel.innerHTML = `
+          <div class="space-y-4">
+            <div class="border-l-4 border-emerald-500 pl-3 py-1">
+              <h2 class="text-base font-bold text-white">${data.title}</h2>
+              <p class="text-xs text-slate-400 mt-0.5">Compare Molecular, Empirical, Displayed, Condensed, and Skeletal formulas.</p>
+            </div>
+
+            ${data.molecules.map(m => `
+              <div class="glass-panel p-4 rounded-xl space-y-3 border border-slate-800">
+                <div class="text-xs font-bold text-emerald-400 border-b border-slate-800 pb-1.5 flex justify-between">
+                  <span>${m.name}</span>
+                  <span class="text-slate-400 text-[10px]">Mol. Mass / Structure</span>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                  <div class="bg-slate-950 p-2 rounded-lg border border-slate-800">
+                    <span class="text-[10px] text-slate-500 block">Molecular Formula</span>
+                    <span class="font-mono font-bold text-slate-200">${m.molecular}</span>
+                  </div>
+                  <div class="bg-slate-950 p-2 rounded-lg border border-slate-800">
+                    <span class="text-[10px] text-slate-500 block">Empirical Formula</span>
+                    <span class="font-mono font-bold text-slate-200">${m.empirical}</span>
+                  </div>
+                  <div class="bg-slate-950 p-2 rounded-lg border border-slate-800 col-span-2">
+                    <span class="text-[10px] text-slate-500 block">Condensed Formula</span>
+                    <span class="font-mono font-bold text-slate-200">${m.condensed}</span>
+                  </div>
+                </div>
+
+                <div class="bg-slate-950/80 p-2 rounded-lg border border-slate-800 text-center">
+                  <span class="text-[10px] text-slate-500 block mb-1">Displayed Formula</span>
+                  ${m.displayedSvg}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+      else if (tabKey === 'mechanisms') {
+        contentPanel.innerHTML = `
+          <div class="space-y-4">
+            <div class="border-l-4 border-purple-500 pl-3 py-1">
+              <h2 class="text-base font-bold text-white">${data.title}</h2>
+              <p class="text-xs text-slate-400 mt-0.5">Interactive Curly Arrow Mechanisms & Fission Types.</p>
+            </div>
+
+            <!-- Bond Fission Interactive Cards -->
+            <div class="space-y-3">
+              <h3 class="text-xs font-semibold text-slate-300">1. Bond Fission Mechanisms</h3>
+              ${data.fissionTypes.map(f => `
+                <div class="glass-panel p-3.5 rounded-xl space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-purple-300">${f.type}</span>
+                    <span class="text-[10px] bg-purple-500/20 text-purple-300 px-2 py-0.5 rounded-full">${f.badge}</span>
+                  </div>
+                  <p class="text-xs text-slate-300 leading-relaxed">${f.desc}</p>
+                  <div class="bg-slate-950 p-2 rounded-lg text-center font-mono text-xs text-cyan-400" id="katex-${f.badge.replace(/\s+/g,'')}">
+                    $${f.eq}$
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Reagent Types -->
+            <div class="glass-panel p-4 rounded-xl space-y-3">
+              <h3 class="text-xs font-bold text-slate-200">2. Reagents: Electrophiles vs Nucleophiles</h3>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <div class="bg-blue-950/40 border border-blue-800/50 p-2.5 rounded-xl">
+                  <div class="font-bold text-blue-400 flex items-center mb-1">
+                    <i class="fa-solid fa-plus-circle mr-1.5"></i> Electrophile (E⁺)
+                  </div>
+                  <p class="text-[11px] text-slate-300">Electron pair acceptor. Electron-loving species (e.g., H⁺, NO₂⁺, carbocations).</p>
+                </div>
+                <div class="bg-emerald-950/40 border border-emerald-800/50 p-2.5 rounded-xl">
+                  <div class="font-bold text-emerald-400 flex items-center mb-1">
+                    <i class="fa-solid fa-minus-circle mr-1.5"></i> Nucleophile (Nu⁻)
+                  </div>
+                  <p class="text-[11px] text-slate-300">Electron pair donor. Nucleus-loving species with lone pairs (e.g., OH⁻, CN⁻, NH₃).</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        // Render KaTeX equations
+        setTimeout(() => {
+          data.fissionTypes.forEach(f => {
+            const el = document.getElementById(`katex-${f.badge.replace(/\s+/g,'')}`);
+            if (el) katex.render(f.eq, el, { throwOnError: false });
+          });
+        }, 50);
+      }
+      else if (tabKey === 'isomerism') {
+        loadMolecule('lactic_plus');
+        contentPanel.innerHTML = `
+          <div class="space-y-4">
+            <div class="border-l-4 border-pink-500 pl-3 py-1">
+              <h2 class="text-base font-bold text-white">${data.title}</h2>
+              <p class="text-xs text-slate-400 mt-0.5">Explore Optical Isomerism, Chirality, and Cis-Trans Geometrical Isomerism.</p>
+            </div>
+
+            <!-- Optical Isomer Interactive 3D Switcher -->
+            <div class="glass-panel p-4 rounded-xl space-y-3 border border-slate-800">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-pink-400">1. Optical Isomers (Enantiomers)</span>
+                <span class="text-[10px] text-slate-400">Lactic Acid CH₃CH(OH)COOH</span>
+              </div>
+              <p class="text-xs text-slate-300">
+                Non-superimposable mirror images formed around a <strong>Chiral Carbon</strong> (bonded to 4 different groups).
+              </p>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="loadMolecule('lactic_plus')" class="p-2 bg-pink-950/50 hover:bg-pink-900/60 border border-pink-800/50 rounded-xl text-xs font-bold text-pink-300 transition">
+                  <i class="fa-solid fa-rotate-right mr-1"></i> (+) Dextrorotatory
+                </button>
+                <button onclick="loadMolecule('lactic_minus')" class="p-2 bg-pink-950/50 hover:bg-pink-900/60 border border-pink-800/50 rounded-xl text-xs font-bold text-pink-300 transition">
+                  <i class="fa-solid fa-rotate-left mr-1"></i> (-) Levorotatory
+                </button>
+              </div>
+            </div>
+
+            <!-- Cis Trans Geometrical Isomer Switcher -->
+            <div class="glass-panel p-4 rounded-xl space-y-3 border border-slate-800">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-cyan-400">2. Cis / Trans Isomers (But-2-ene)</span>
+                <span class="text-[10px] text-slate-400">Restricted C=C Rotation</span>
+              </div>
+              <p class="text-xs text-slate-300">
+                Restricted rotation around $\\pi$ double bond creates stereoisomers with differing physical properties.
+              </p>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="loadMolecule('cis_but2ene')" class="p-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl text-xs font-bold text-cyan-300 transition">
+                  Cis-But-2-ene
+                </button>
+                <button onclick="loadMolecule('trans_but2ene')" class="p-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl text-xs font-bold text-cyan-300 transition">
+                  Trans-But-2-ene
+                </button>
+              </div>
+            </div>
+
+            <!-- Racemic & Meso Summary -->
+            <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 space-y-2 text-xs">
+              <div class="font-bold text-slate-200">Racemic Mixture vs Meso Compound:</div>
+              <ul class="space-y-1 text-slate-300 pl-2">
+                <li>• <strong>Racemic (±):</strong> 50:50 mixture of (+) & (-) enantiomers; optically inactive by <i>external compensation</i>.</li>
+                <li>• <strong>Meso Compound:</strong> Contains internal plane of symmetry; optically inactive by <i>internal compensation</i>.</li>
+              </ul>
+            </div>
+          </div>
+        `;
+      }
+      else if (tabKey === 'thalidomide') {
+        contentPanel.innerHTML = `
+          <div class="space-y-4">
+            <div class="border-l-4 border-red-500 pl-3 py-1">
+              <h2 class="text-base font-bold text-white">${data.title}</h2>
+              <p class="text-xs text-slate-400 mt-0.5">The tragic history of Thalidomide highlighting optical isomerism in drug development.</p>
+            </div>
+
+            <div class="glass-panel p-4 rounded-xl space-y-3 border border-slate-800">
+              <div class="flex items-center space-x-2 text-red-400 font-bold text-xs">
+                <i class="fa-solid fa-triangle-exclamation text-base"></i>
+                <span>Biological Significance of Enantiomers</span>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Drug receptors are 3D <strong>"Chiral Locks"</strong>. Different optical isomers can produce drastically different biological reactions in the body.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                <div class="bg-emerald-950/40 border border-emerald-800/50 p-3 rounded-xl space-y-1">
+                  <div class="font-bold text-emerald-400">(+) R-Thalidomide</div>
+                  <p class="text-[11px] text-slate-300">Effective, safe tranquilizer & sedative that cures morning sickness.</p>
+                </div>
+                <div class="bg-red-950/40 border border-red-800/50 p-3 rounded-xl space-y-1">
+                  <div class="font-bold text-red-400">(-) S-Thalidomide</div>
+                  <p class="text-[11px] text-slate-300">Teratogenic isomer causing severe fetal limb development defects.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-panel p-3.5 rounded-xl space-y-2 text-xs">
+              <h4 class="font-bold text-slate-200">In Vivo Racemization Warning</h4>
+              <p class="text-slate-300 text-[11px] leading-relaxed">
+                Even if pure (+) R-Thalidomide is administered, the human bloodstream causes rapid <strong>racemization</strong> into the dangerous (-) enantiomer within minutes, requiring modern chiral catalysts and synthesis design.
+              </p>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // --- AI TUTOR DRAWER & API INTEGRATION ---
+    function toggleAiDrawer() {
+      const drawer = document.getElementById('ai-drawer');
+      drawer.classList.toggle('translate-x-full');
+    }
+
+    function askAiAboutCurrentTopic() {
+      toggleAiDrawer();
+      const currentTitle = CHAPTER_DATA[activeTab]?.title || "Organic Chemistry Chapter 19";
+      const promptInput = document.getElementById('ai-input');
+      promptInput.value = `Explain the key visual concept of ${currentTitle} with step-by-step points.`;
+    }
+
+    async function handleAiSubmit(event) {
+      event.preventDefault();
+      const inputEl = document.getElementById('ai-input');
+      const userText = inputEl.value.trim();
+      if (!userText) return;
+
+      inputEl.value = '';
+      appendChatMessage('user', userText);
+
+      const sendBtn = document.getElementById('ai-send-btn');
+      sendBtn.disabled = true;
+      sendBtn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i>';
+
+      // System Prompt context based on Chapter 19 PDF
+      const systemPrompt = `You are an expert Organic Chemistry AI Tutor specializing in Class 12 Chemistry Chapter 19 (Basics of Organic Chemistry). 
+      Your answers must be grounded on concepts from the textbook: Catenation, Hydrocarbon classification, Functional Groups, IUPAC Rules, Formula representations (Molecular, Empirical, Displayed, Skeletal), Homolytic/Heterolytic Fission, Nucleophiles/Electrophiles, Substitution/Addition/Elimination mechanisms, Isomerism (Structural, Optical, Cis-Trans), and Stereochemistry in Drug Development (Thalidomide).
+      Prefer structured, bulleted visual-first explanations. Keep responses concise and engaging.`;
+
+      // API Call with Exponential Backoff
+      let retries = 0;
+      let success = false;
+      let aiResponseText = "";
+
+      while (retries < 5 && !success) {
+        try {
+          const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: userText }] }],
+              systemInstruction: { parts: [{ text: systemPrompt }] }
+            })
+          });
+
+          if (response.ok) {
+            const data = await response.json();
+            aiResponseText = data.candidates?.[0]?.content?.parts?.[0]?.text || "Sorry, I couldn't generate a response.";
+            success = true;
+          } else {
+            throw new Error(`Status ${response.status}`);
+          }
+        } catch (err) {
+          retries++;
+          const delay = Math.pow(2, retries - 1) * 1000;
+          await new Promise(res => setTimeout(res, delay));
+        }
+      }
+
+      sendBtn.disabled = false;
+      sendBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i>';
+
+      if (success) {
+        appendChatMessage('ai', aiResponseText);
+      } else {
+        appendChatMessage('ai', "I encountered a connection error. Please try asking your chemistry question again!");
+      }
+    }
+
+    function appendChatMessage(sender, text) {
+      const container = document.getElementById('ai-chat-messages');
+      const msgDiv = document.createElement('div');
+
+      if (sender === 'user') {
+        msgDiv.className = "bg-cyan-950/60 border border-cyan-800/60 rounded-xl p-3 text-cyan-100 ml-6";
+        msgDiv.innerHTML = `<div class="font-semibold text-cyan-400 text-[10px] mb-0.5">YOU</div>${escapeHtml(text)}`;
+      } else {
+        msgDiv.className = "bg-slate-800/90 border border-slate-700 rounded-xl p-3 text-slate-200 mr-6 space-y-1";
+        msgDiv.innerHTML = `<div class="font-semibold text-cyan-400 text-[10px] flex items-center"><i class="fa-solid fa-robot mr-1"></i> AI TUTOR</div><div>${formatMarkdown(text)}</div>`;
+      }
+
+      container.appendChild(msgDiv);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function formatMarkdown(text) {
+      return text
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(.*?)\*/g, '<em>$1</em>')
+        .replace(/`([^`]+)`/g, '<code class="bg-slate-900 px-1 py-0.5 rounded text-cyan-300">$1</code>')
+        .replace(/\n/g, '<br>');
+    }
+
+    // --- QUIZ & PRACTICE EXERCISES MODAL ---
+    function toggleQuizModal() {
+      const modal = document.getElementById('quiz-modal');
+      modal.classList.toggle('hidden');
+      if (!modal.classList.contains('hidden')) {
+        renderQuizQuestions();
+      }
+    }
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: "1. Which property allows carbon to form long chains and rings through C-C covalent bonding?",
+        options: ["Electronegativity", "Catenation", "Hydrogen Bonding", "Hybridization"],
+        answer: 1,
+        explanation: "Catenation is the self-linking property of atoms of the same element to form chains/rings."
+      },
+      {
+        q: "2. What is the systematic IUPAC name for CH₃-CH(OH)-CH₃?",
+        options: ["Propan-1-ol", "Propan-2-ol", "Propanone", "Propanoic acid"],
+        answer: 1,
+        explanation: "The parent chain has 3 Carbons with an -OH alcohol group on Carbon 2."
+      },
+      {
+        q: "3. Homolytic fission of a covalent bond results in the formation of:",
+        options: ["Carbocations", "Carbanions", "Free Radicals", "Electrophiles"],
+        answer: 2,
+        explanation: "Homolytic fission divides shared bonding electrons equally, yielding free radicals with unpaired electrons."
+      },
+      {
+        q: "4. Which of the following compounds exhibits optical isomerism?",
+        options: ["Pentan-1-ol", "2-Methylbutan-2-ol", "Pentan-2-ol", "Ethane"],
+        answer: 2,
+        explanation: "Pentan-2-ol has a chiral carbon attached to 4 different groups: -H, -OH, -CH₃, and -CH₂CH₂CH₃."
+      }
+    ];
+
+    function renderQuizQuestions() {
+      const container = document.getElementById('quiz-body');
+      container.innerHTML = QUIZ_QUESTIONS.map((item, qIdx) => `
+        <div class="glass-panel p-4 rounded-xl border border-slate-800 space-y-3">
+          <div class="font-bold text-slate-100 text-xs">${item.q}</div>
+          <div class="space-y-1.5">
+            ${item.options.map((opt, oIdx) => `
+              <button onclick="checkAnswer(${qIdx}, ${oIdx})" id="q-${qIdx}-opt-${oIdx}" class="w-full text-left p-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700/80 text-xs text-slate-300 transition">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div id="q-${qIdx}-feedback" class="hidden text-xs p-2 rounded-lg mt-2"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkAnswer(qIdx, oIdx) {
+      const question = QUIZ_QUESTIONS[qIdx];
+      const feedback = document.getElementById(`q-${qIdx}-feedback`);
+      
+      for (let i = 0; i < question.options.length; i++) {
+        const btn = document.getElementById(`q-${qIdx}-opt-${i}`);
+        btn.disabled = true;
+        if (i === question.answer) {
+          btn.classList.add('bg-emerald-950', 'border-emerald-500', 'text-emerald-300');
+        } else if (i === oIdx) {
+          btn.classList.add('bg-red-950', 'border-red-500', 'text-red-300');
+        }
+      }
+
+      feedback.classList.remove('hidden');
+      if (oIdx === question.answer) {
+        feedback.className = "text-xs p-2.5 rounded-lg bg-emerald-950/60 border border-emerald-800 text-emerald-300 mt-2";
+        feedback.innerHTML = `<i class="fa-solid fa-circle-check mr-1.5"></i> Correct! ${question.explanation}`;
+      } else {
+        feedback.className = "text-xs p-2.5 rounded-lg bg-red-950/60 border border-red-800 text-red-300 mt-2";
+        feedback.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1.5"></i> Incorrect. ${question.explanation}`;
+      }
+    }
+
+    // --- INITIALIZATION ON WINDOW LOAD ---
+    window.onload = function() {
+      initThreeJS();
+      switchTab('catenation');
+    };
+  </script>
+</body>
+</html>
+
+```
